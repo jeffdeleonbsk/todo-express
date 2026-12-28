@@ -8,7 +8,7 @@ import {appConfig} from "./config/app.config";
 import webRouter from "./controllers/web/routes";
 import apiRouter from "./controllers/api/routes";
 import { authSession } from "./express-modules/session";
-import { buildApp } from "./app-builder";
+import { buildApp } from "./app-builders/app-builder";
 
 dotenv.config();
 const app = express();

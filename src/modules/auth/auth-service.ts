@@ -55,6 +55,12 @@ export const actualAuthService: AuthService = {
             throw new DomainError("User not found.");
         return user;
     },
+    getUserByName: async(userName:string) : Promise<AuthUserDTO | undefined> => {
+        const user = await authRepo()?.getByUserName(userName);
+        if (!user)
+            throw new DomainError("User not found.");
+        return user;
+    },
     getUsers: async(queryDto: AuthUserQueryDTO) : Promise<AuthUserDTO[]> => {
         console.log(queryDto);
         const users = await authRepo()?.getUsers();

@@ -4,19 +4,25 @@ import {
     CreateAuthUserDTO
 } from "../shared/auth";
 import { AuthRepository } from "./auth-repository";
-const userList : AuthUser[] = [
+import { generateUUID } from "../shared/uuid-service";
+
+let userList : AuthUser[] = [
     {id:"123", userName:"jeffdeleonbsk@gmail.com", password:"abc123", isActive:true, createdAt: new Date(), updatedAt: new Date()}
 ];
 
 
+export const resetMockAuthRepo = ():void => {
+    userList = [];
+};
 export const mockAuthRepo:AuthRepository = {
+
     create: async (user:CreateAuthUserDTO):Promise<AuthUserDTO|undefined> => {
         const userToAdd: AuthUser = {
             ...user,
             createdAt: new Date(),
             updatedAt: new Date(),
             isActive: true,
-            id: crypto.randomUUID()
+            id: generateUUID()
         };
         userList.push(userToAdd);
         const idx = userList.findIndex((user2:AuthUser) => user2.id === userToAdd.id);

@@ -6,6 +6,7 @@ export type AuthService = {
     deactivateUser: (userName: string) => Promise<void>;
     updatePassword: (input: UpdatePassDTO) => Promise<void>;
     getUser: (userId:string) => Promise<AuthUserDTO | undefined>;
+    getUserByName: (userName:string) => Promise<AuthUserDTO | undefined>;
     getUsers: (queryDto: AuthUserQueryDTO) => Promise<AuthUserDTO[]>;
     login: (user: LoginDTO) => Promise<string|undefined>;    
 } | null;

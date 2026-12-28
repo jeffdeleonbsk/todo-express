@@ -28,13 +28,13 @@ module.exports = {
     },
     // 5. Only src/app-builder.ts can access all modules in src/modules/
     {
-      from: { path: '^src/app-builder\\.ts$' },
+      from: { path: '^src/app-builders/' },
       to: { path: '^src/modules/' },
     },
     // 6. Only src/app.ts can access src/app-builder.ts
     {
       from: { path: '^src/app\\.ts$' },
-      to: { path: '^src/app-builder\\.ts$' },
+      to: { path: '^src/app-builders/' },
     },
     // 7. src/controllers/ and src/express-modules/ can access shared and all of its subfolders
     {

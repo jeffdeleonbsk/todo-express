@@ -1,6 +1,6 @@
 import {Request, Response, Router} from "express"
 import { auth, AuthUserDTO, CreateAuthUserDTO, LoginDTO } from "../../modules/shared/auth";
-import { handleRequest } from "../../modules/shared/utils/common";
+import { handleRequest } from "../../modules/shared/utils/requestHandler";
 
 const AuthController  = {
     loginForm: async (req: Request, res: Response) : Promise<void>=> {
