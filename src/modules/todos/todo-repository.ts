@@ -1,4 +1,4 @@
-import { AddTodoCommentDTO, CreateTodoDTO, TodoComment, TodoDTO, TodoStatus } from "../shared/todos";
+import { AddTodoCommentDTO, CreateTodoDTO, TodoComment, TodoDTO, TodoStatus, TodoWithCommentsDTO } from "../shared/todos";
 
 
 export type TodoUser = {
@@ -24,6 +24,8 @@ export type TodoRepository = {
         comment: string,
         cancellationReason?: string
     ) => Promise<TodoDTO | undefined>;
+    
+    getCommentsOfTodos: (userId: string) => Promise<TodoWithCommentsDTO[]>;
 };
 
 let todoRepositoryInstance: TodoRepository | undefined;
