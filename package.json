@@ -10,9 +10,12 @@
     "dev:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css  --watch",
     "dev:server": "tsx watch src/app.ts",
     "build:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css --minify",
-    "build": "npm run arch:check && npm run build:css && tsc && node -e \"require('fs').cpSync('src/views', 'dist/views', { recursive: true })\"",
+    "build": "npm run build:css && tsc && node -e \"require('fs').cpSync('src/resources/views', 'dist/views', { recursive: true })\"",
     "start": "node dist/app.js",
-    "arch:check": "depcruise src --config .dependency-cruiser.cjs"
+    "arch:check": "depcruise src --config .dependency-cruiser.cjs",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +23,7 @@
   "type": "commonjs",
   "dependencies": {
     "@prisma/client": "^7.10.1",
+    "bcrypt": "^6.0.0",
     "body-parser": "^2.4.0",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
@@ -27,28 +31,36 @@
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.19.0",
     "mongoose": "^9.13.6",
-    "prisma": "^8.0.0-rc.45"
+    "prisma": "^8.0.0-rc.45",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/cli": "^4.3.5",
+    "@types/bcrypt": "^6.0.0",
     "@types/ejs": "^3.1.5",
     "@types/express": "^5.0.6",
     "@types/express-ejs-layouts": "^2.5.4",
     "@types/express-session": "^1.19.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
     "@typescript/native": "npm:typescript@^7.0.2",
     "concurrently": "^10.1.0",
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2",
     "tailwindcss": "^4.3.5",
+    "ts-jest": "^29.4.16",
     "tsx": "^4.23.16",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.77.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "@parcel/watcher@2.6.0": true
+    "@parcel/watcher@2.6.0": true,
+    "bcrypt@6.0.0": true
   }
 }

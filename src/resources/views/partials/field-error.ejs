@@ -1,0 +1,6 @@
+
+<% if (locals.errorList && errorList[fieldName]) { %>
+    <% for (const err of errorList[fieldName] ?? []) { %>
+            <p class="mt-1 text-sm text-red-600"><%= err %></p>
+    <% } %>
+<% } %>

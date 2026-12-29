@@ -8,6 +8,7 @@ import {
 } from "../shared/auth";
 import { DomainError } from "../shared/utils/domain-error";
 import { authRepo } from "./auth-repository";
+import { hash, compare } from "../shared/hash-service";
 export const actualAuthService: AuthService = {
 
     register: async(user: CreateAuthUserDTO) : Promise<AuthUserDTO|undefined> => {
@@ -17,7 +18,11 @@ export const actualAuthService: AuthService = {
         const existing = await authRepo()?.getByUserName(user.userName);
         if (existing)
             throw new DomainError("Already exists.");
-        return await authRepo()?.create(user);
+        const toAdd = {
+            ...user,
+            password: await hash(user.password)
+        };
+        return await authRepo()?.create(toAdd);
     },
     activateUser: async(userName: string) : Promise<void> => {
         const existing = await authRepo()?.getByUserName(userName);
@@ -40,17 +45,23 @@ export const actualAuthService: AuthService = {
         const user = await authRepo()?.getByUserId(input.id);
         if (!user)
             throw new DomainError("User not found.");
-        const password = await authRepo()?.getPassword(user.id);
+        const password = await authRepo()!.getPassword(user.id);
         
-        if (input.oldPassword != password)
+        if (await compare(input.oldPassword, password!) != true)
             throw new DomainError("wrong password");
         if (input.password != input.confirmPassword)
             throw new DomainError("Passwords must match");
 
-        await authRepo()?.updatePassword(user.id, input.password);
+        await authRepo()?.updatePassword(user.id, await hash(input.password));
     },
     getUser: async(userId:string) : Promise<AuthUserDTO | undefined> => {
         const user = await authRepo()?.getByUserId(userId);
+        if (!user)
+            throw new DomainError("User not found.");
+        return user;
+    },
+    getUserByName: async(userName:string) : Promise<AuthUserDTO | undefined> => {
+        const user = await authRepo()?.getByUserName(userName);
         if (!user)
             throw new DomainError("User not found.");
         return user;
@@ -69,9 +80,9 @@ export const actualAuthService: AuthService = {
         if (user.isActive == false)
             throw new DomainError("Login Error.");
         
-        const password = await authRepo()?.getPassword(user.id);
-        if (password !== input.password)
-            throw new DomainError("Login Error");
+        const password = await authRepo()!.getPassword(user.id);
+        if (await compare(input.password, password!) != true)
+            throw new DomainError("Login Error.");
         return user.id;
     }  
 };
