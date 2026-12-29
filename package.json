@@ -8,11 +8,14 @@
     "lint:fix": "eslint --fix .",
     "dev": "concurrently -k \"npm:dev:css\" \"npm:dev:server\"",
     "dev:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css  --watch",
-    "dev:server": "tsx watch src/app.ts",
+    "dev:server": "npm run db:generate && tsx watch src/app.ts",
     "build:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css --minify",
-    "build": "npm run build:css && tsc && node -e \"require('fs').cpSync('src/resources/views', 'dist/views', { recursive: true })\"",
+    "build": "npm run db:generate && npm run build:css && tsc && node -e \"require('fs').cpSync('src/resources/views', 'dist/views', { recursive: true })\"",
+    "db:generate": "prisma generate --config src/prisma/prisma.config.ts",
+    "db:migrate": "prisma migrate dev --config src/prisma/prisma.config.ts",
+    "db:deploy": "prisma migrate deploy --config src/prisma/prisma.config.ts",
     "start": "node dist/app.js",
-    "arch:check": "depcruise src --config .dependency-cruiser.cjs",
+    "arch:check": "depcruise src --config .dependency-cruiser.cjs --exclude \"^src/prisma/generated/\"",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage"
@@ -22,6 +25,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcrypt": "^6.0.0",
     "body-parser": "^2.4.0",
@@ -31,7 +35,7 @@
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.19.0",
     "mongoose": "^9.13.6",
-    "prisma": "^8.0.0-rc.45",
+    "prisma": "^7.10.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -61,6 +65,7 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "@parcel/watcher@2.6.0": true,
-    "bcrypt@6.0.0": true
+    "bcrypt@6.0.0": true,
+    "better-sqlite3": true
   }
 }

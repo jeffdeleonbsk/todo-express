@@ -1,11 +1,11 @@
 import { setTodoRepoInstance, setUserLookupInstance } from "../modules/todos/todo-repository";
-import { mockTodoRepo } from "../modules/todos/mock-todo-repo";
+import { prismaTodoRepo } from "../prisma/repositories/todo-repository";
 import { actualTodoService } from "../modules/todos/todo-service";
 import { setTodoService } from "../modules/shared/todos";
 import { auth } from "../modules/shared/auth";
 
 export const buildTodos = () => {
-    setTodoRepoInstance(mockTodoRepo);
+    setTodoRepoInstance(prismaTodoRepo);
     setTodoService(actualTodoService);
     setUserLookupInstance({
         getUserById: async (userId: string) => {
