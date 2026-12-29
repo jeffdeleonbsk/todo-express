@@ -1,6 +1,7 @@
 
 import {
     AddTodoCommentDTO,
+    canDoAction,
     CreateTodoDTO,
     ITodoService,
     TodoComment,
@@ -72,9 +73,7 @@ const compareTodos = (
     return left[field].localeCompare(right[field]);
 };
 
-const statusInArray = (status: TodoStatus, allowedStatuses: TodoStatus[]): boolean => {
-    return allowedStatuses.includes(status);
-}
+
 
 const transitionTodo = async (
     userId: string,
@@ -105,7 +104,10 @@ export const actualTodoService: ITodoService = {
         return getRepository().addTodo(todo);
     },
     addComment: async (comment: AddTodoCommentDTO): Promise<TodoComment | undefined> => {
-        await requireTodo(comment.userId, comment.todoId);
+        const todo =await requireTodo(comment.userId, comment.todoId);
+        if (canDoAction(todo, "addComment") === false) {
+            throw new DomainError("User is not allowed to add a comment to this todo.");
+        }
         return getRepository().addComment(comment);
     },
     getTodo: async (userId: string, todoId: string): Promise<TodoDTO | undefined> => {
@@ -138,7 +140,7 @@ export const actualTodoService: ITodoService = {
     },
     updateTodo: async (userId: string, todoId: string, title: string): Promise<TodoDTO | undefined> => {
         const todo = await requireTodo(userId, todoId);        
-        if (todo.status !== "Not Started") {
+        if (canDoAction(todo, "update") === false) {
             throw new DomainError("Todo must be in 'Not Started' status to edit.");
         }
         const updated = await getRepository().updateTodo(todoId,  title);
@@ -147,21 +149,21 @@ export const actualTodoService: ITodoService = {
     },
     startTodo: async (userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined> => {
         const todo = await requireTodo(userId, todoId);
-        if (statusInArray(todo.status, ["Not Started", "On Hold"]) === false) {
+        if (canDoAction(todo, "start") === false) {
             throw new DomainError("Todo must be in 'Not Started' or 'On Hold' status to start.");
         }
         return transitionTodo(userId, todoId, comment, "Started");
     },
     putTodoOnHold: async (userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined> =>{
         const todo = await requireTodo(userId, todoId);
-        if (statusInArray(todo.status, ["Started", "Not Started"]) === false) {
+        if (canDoAction(todo, "hold") === false) {
             throw new DomainError("Todo must be in 'Not Started' or 'Started' status to put on hold.");
         }
         return transitionTodo(userId, todoId, comment, "On Hold");
     },
     completeTodo: async (userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined> =>{
         const todo = await requireTodo(userId, todoId);
-        if (statusInArray(todo.status, ["Started"]) === false) {
+        if (canDoAction(todo, "complete") === false) {
             throw new DomainError("Todo must be in 'Started' status to complete.");
         }
         return transitionTodo(userId, todoId, comment, "Completed");
@@ -172,7 +174,7 @@ export const actualTodoService: ITodoService = {
         comment: string
     ): Promise<TodoDTO | undefined> =>{
         const todo = await requireTodo(userId, todoId);
-        if (statusInArray(todo.status, ["Not Started", "On Hold", "Started"]) === false) {
+        if (canDoAction(todo, "cancel") === false) {
             throw new DomainError("Todo must be in 'Not Started', 'On Hold', or 'Started' status to cancel.");
         }
         return transitionTodo(userId, todoId, comment, "Cancelled");

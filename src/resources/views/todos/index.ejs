@@ -1,0 +1,42 @@
+<%
+  const statusStyles = {
+    "Not Started": "border-slate-200 bg-slate-100 text-slate-700",
+    "Started": "border-blue-200 bg-blue-50 text-blue-700",
+    "On Hold": "border-amber-200 bg-amber-50 text-amber-700",
+    "Completed": "border-emerald-200 bg-emerald-50 text-emerald-700",
+    "Cancelled": "border-rose-200 bg-rose-50 text-rose-700"
+  };
+  const activeCount = todos.filter(todo =>
+    todo.status === "Not Started" || todo.status === "Started" || todo.status === "On Hold"
+  ).length;
+  const completedCount = todos.filter(todo => todo.status === "Completed").length;
+%>
+
+<main class="mx-auto max-w-5xl space-y-8">
+  <%- include("./partials/todo-header") %>
+
+  <% if (locals.error) { %>
+    <%- include("../partials/alert", {message: error}) %>
+  <% } %>
+
+  <%- include("./partials/todo-summary", {activeCount, completedCount, totalCount: todos.length}) %>
+
+  <section id="new-todo" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold text-slate-950">Create a todo</h2>
+      <p class="mt-1 text-sm text-slate-500">Add a clear title so you know what to work on.</p>
+    </div>
+    <%- include("./partials/add-todo-form", {fields: locals.fields, errors: locals.errors}) %>
+  </section>
+
+  <section aria-labelledby="todo-list-title" class="space-y-4">
+    <%- include("./partials/todo-list-header") %>
+    <%- include("./partials/todo-list", {todos, statusStyles, search: locals.search}) %>
+
+    <% if (todos.length === 0) { %>
+      <%- include("./partials/no-todo-list", {search: locals.search}) %>
+    <% } else { %>
+      <%- include("./partials/todo-list", {todos, statusStyles, search: locals.search, canDoAction}) %>
+    <% } %>
+  </section>
+</main>
