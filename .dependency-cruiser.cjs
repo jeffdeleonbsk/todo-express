@@ -13,6 +13,13 @@
         from: { path: '^src/modules/[^/]+/' },
         to: { path: '^src/modules/shared(/|$)' },
       },
+      // Prisma repositories implement module repository contracts.
+      {
+        from: { path: '^src/prisma/' },
+        to: {
+          path: '^src/modules/(shared(/|$)|auth/auth-repository\\.ts$|todos/todo-repository\\.ts$)',
+        },
+      },
       // 3. Keep shared (including its subfolders) self-contained
       {
         from: { path: '^src/modules/shared(/|$)' },

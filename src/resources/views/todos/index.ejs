@@ -31,8 +31,7 @@
 
   <section aria-labelledby="todo-list-title" class="space-y-4">
     <%- include("./partials/todo-list-header") %>
-    <%- include("./partials/todo-list", {todos, statusStyles, search: locals.search}) %>
-
+ 
     <% if (todos.length === 0) { %>
       <%- include("./partials/no-todo-list", {search: locals.search}) %>
     <% } else { %>
