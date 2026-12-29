@@ -7,7 +7,8 @@ import {
     TodoComment,
     TodoDTO,
     TodoQueryDTO,
-    TodoStatus
+    TodoStatus,
+    TodoWithCommentsDTO
 } from "../shared/todos";
 import { DomainError } from "../shared/utils/domain-error";
 import { todoRepo, userLookup } from "./todo-repository";
@@ -20,6 +21,16 @@ const getRepository = () => {
     return repository;
 };
 
+const requireUserToBeActive = async (userId: string): Promise<void> => {
+    const user = await userLookup()!.getUserById(userId);
+    if (!user) {
+        throw new DomainError("User not authenticated.");
+    }
+    if (user!.isActive === false) {
+        throw new DomainError("User disabled.");
+    }
+};
+
 const requireTodo = async (userId: string, todoId: string): Promise<TodoDTO> => {
     const todo = await getRepository().getTodo(todoId);
     if (!todo) {
@@ -28,13 +39,7 @@ const requireTodo = async (userId: string, todoId: string): Promise<TodoDTO> => 
     if (todo.creatorId !== userId) {
         throw new DomainError("Todo does not belong to the user.");
     }
-    const user = await userLookup()!.getUserById(userId);
-    if (!user) {
-        throw new DomainError("User not authenticated.");
-    }
-    if (user!.isActive === false) {
-        throw new DomainError("User disabled.");
-    }
+    await requireUserToBeActive(userId);
     return todo;
 };
 
@@ -94,17 +99,11 @@ const transitionTodo = async (
 
 export const actualTodoService: ITodoService = {
     addTodo: async (todo: CreateTodoDTO): Promise<TodoDTO | undefined> => {
-        const user = await userLookup()!.getUserById(todo.creatorId);
-        if (!user) {
-            throw new DomainError("User not authenticated.");
-        }
-        if (user!.isActive === false) {
-            throw new DomainError("User disabled.");
-        }
+        await requireUserToBeActive(todo.creatorId);
         return getRepository().addTodo(todo);
     },
     addComment: async (comment: AddTodoCommentDTO): Promise<TodoComment | undefined> => {
-        const todo =await requireTodo(comment.userId, comment.todoId);
+        const todo = await requireTodo(comment.userId, comment.todoId);
         if (canDoAction(todo, "addComment") === false) {
             throw new DomainError("User is not allowed to add a comment to this todo.");
         }
@@ -178,5 +177,9 @@ export const actualTodoService: ITodoService = {
             throw new DomainError("Todo must be in 'Not Started', 'On Hold', or 'Started' status to cancel.");
         }
         return transitionTodo(userId, todoId, comment, "Cancelled");
+    },
+    getCommentsOfTodos: async (userId: string): Promise<TodoWithCommentsDTO[]> => {
+        await requireUserToBeActive(userId);
+        return getRepository().getCommentsOfTodos(userId);
     }
 };

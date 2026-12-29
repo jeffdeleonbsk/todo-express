@@ -1,8 +1,9 @@
 
 import { Request, Response, Router } from "express";
 import { requireWebAuth } from "../../express-modules/session";
-import { canDoAction, todoService } from "../../modules/shared/todos";
+import { canDoAction, CreateTodoDTO, TodoDTO, todoService } from "../../modules/shared/todos";
 import { handleRequest } from "../../modules/shared/utils/request-handler";
+import { validateAddTodo } from "../../express-modules/validators/todo-validators";
 
 const runTodoAction = async (
     req: Request,
@@ -28,14 +29,8 @@ const Controller = {
         }
         const userId = req.session.userId!;
         const search = typeof req.query.search === "string" ? req.query.search.trim() : "";
-        const todos = await service.getTodos(userId, {
-            filter: search ? { search } : undefined,
-            sorting: { field: "createdAt", direction: "desc" }
-        });
-        const todosWithComments = await Promise.all(todos.map(async (todo) => ({
-            ...todo,
-            comments: await service.getComments(userId, todo.id)
-        })));
+        
+        const todosWithComments = await service.getCommentsOfTodos(userId);
         const error = typeof req.query.error === "string" ? req.query.error : undefined;
         res.render("todos/index", {
             layout: "layouts/auth",
@@ -56,13 +51,28 @@ const Controller = {
     },
     store: async (req: Request, res: Response): Promise<void> => {
         const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
-        if (!title) {
-            res.redirect(`/todos?error=${encodeURIComponent("Enter a title for the todo.")}#new-todo`);
+        const userId = req.session.userId!;
+
+        const ret = await handleRequest<CreateTodoDTO, TodoDTO | undefined>(
+                    todoService()!.addTodo, 
+                    { creatorId: userId, title },
+                    validateAddTodo
+                );
+        if (ret.isSuccess) {
+            res.redirect("/todos");
             return;
         }
-        await runTodoAction(req, res, (userId) =>
-            todoService()!.addTodo({ creatorId: userId, title })
-        );
+        const todosWithComments = await todoService()!.getCommentsOfTodos(userId);
+        
+        res.render("todos/index", {
+            layout: "layouts/auth",
+            todos: todosWithComments,
+            search: "",
+            error: ret.message,
+            errors: ret.validationErrors,
+            canDoAction
+        });
+           
     },
     update: async (req: Request, res: Response): Promise<void> => {
         const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
