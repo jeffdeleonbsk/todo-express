@@ -1,14 +1,28 @@
-import { CreateTodoDTO, TodoComment, TodoDTO } from "../shared/todo";
+import { AddTodoCommentDTO, CreateTodoDTO, TodoComment, TodoDTO, TodoStatus } from "../shared/todos";
 
+
+export type TodoUser = {
+    id: string;
+    isActive: boolean;   
+}
+export type UserLookup = {
+    getUserById: (userId: string) => Promise<TodoUser | undefined>;
+};
 export type TodoRepository = {
     addTodo: (todo: CreateTodoDTO) => Promise<TodoDTO | undefined>;
-    addComment: (comment: TodoComment) => Promise<TodoComment | undefined>;
+    addComment: (comment: AddTodoCommentDTO) => Promise<TodoComment | undefined>;
     getTodo: (todoId: string) => Promise<TodoDTO | undefined>;
-    getTodos: () => Promise<TodoDTO[]>;
+    getTodos: (userId: string) => Promise<TodoDTO[]>;
     getComments: (todoId: string) => Promise<TodoComment[]>;
     updateTodo: (
         todoId: string,
-        updatedFields: Partial<Omit<TodoDTO, "id" | "creatorId" | "createdAt">>
+        title: string
+    ) => Promise<TodoDTO | undefined>;
+    updateTodoStatus: (
+        todoId: string,
+        status: TodoStatus,
+        comment: string,
+        cancellationReason?: string
     ) => Promise<TodoDTO | undefined>;
 };
 
@@ -19,3 +33,10 @@ export const setTodoRepoInstance = (instance: TodoRepository): void => {
 };
 
 export const todoRepo = (): TodoRepository | undefined => todoRepositoryInstance;
+
+let userLookupInstance: UserLookup | undefined;
+
+export const setUserLookupInstance = (instance: UserLookup): void => {
+    userLookupInstance = instance;
+};
+export const userLookup = (): UserLookup | undefined => userLookupInstance;

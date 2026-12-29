@@ -3,8 +3,11 @@ import { mockAuthRepo, resetMockAuthRepo } from "../mock-auth-repo";
 import { auth, setAuthService } from "../../shared/auth";
 import { DomainError } from "../../shared/utils/domain-error";
 import { actualAuthService } from "../auth-service";
+import { setGenerateUUIDFunction } from "../../shared/uuid-service";
+import { setCompareFunction, sethashFunction } from "../../shared/hash-service";
 
 describe("auth module test", () => {
+    let authId = 0;
     const firstUserName = "jeffdeleonbsk@gmail.com";
     const addFirstUser = async():Promise<string> => {
         const user = await auth()!.register({
@@ -18,6 +21,15 @@ describe("auth module test", () => {
         resetMockAuthRepo(); 
         setAuthRepoInstance(mockAuthRepo);
         setAuthService(actualAuthService);
+        setGenerateUUIDFunction(() => {
+            return `todo-${++authId}`;
+        });
+        sethashFunction( async (input:string):Promise<string> => {
+            return `hashed-${input}`;
+        });
+        setCompareFunction( async (input:string, hashed:string):Promise<boolean> => {
+            return hashed === `hashed-${input}`;
+        });
     });
     
     it("allows getting user by id", async () => {

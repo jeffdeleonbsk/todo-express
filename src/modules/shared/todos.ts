@@ -3,26 +3,24 @@ import { Pagination, SortDirection } from "./utils/common";
 export interface ITodoService {
     addTodo(todo: CreateTodoDTO): Promise<TodoDTO | undefined>;
     addComment(comment: AddTodoCommentDTO): Promise<TodoComment | undefined>;
-    getTodo(todoId: string): Promise<TodoDTO | undefined>;
-    getTodos(queryDto: TodoQueryDTO): Promise<TodoDTO[]>;
-    getComments(todoId: string): Promise<TodoComment[]>;
-    updateTodo(todoId: string, updatedFields: Partial<Omit<TodoDTO, "id"|"creatorId"|"createdAt">>): Promise<TodoDTO | undefined>;
-    startTodo(todoId: string, comment: string): Promise<TodoDTO | undefined>;
-    putTodoOnHold(todoId: string, comment: string): Promise<TodoDTO | undefined>;
-    completeTodo(todoId: string, comment: string): Promise<TodoDTO | undefined>;
-    cancelTodo(todoId: string, comment: string, cancellationReason: string): Promise<TodoDTO | undefined>;
+    getTodo(userId: string, todoId: string): Promise<TodoDTO | undefined>;
+    getTodos(userId: string, queryDto: TodoQueryDTO): Promise<TodoDTO[]>;
+    getComments(userId: string, todoId: string): Promise<TodoComment[]>;
+    updateTodo(userId: string, todoId: string, title: string): Promise<TodoDTO | undefined>;
+    startTodo(userId: string,todoId: string, comment: string): Promise<TodoDTO | undefined>;
+    putTodoOnHold(userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined>;
+    completeTodo(userId: string,todoId: string, comment: string): Promise<TodoDTO | undefined>;
+    cancelTodo(userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined>;
 }
 
 export type TodoStatus = "Not Started" | "Started" | "On Hold" | "Completed" | "Cancelled";
 
 export type AddTodoCommentDTO = {
-    id: string;
     todoId: string;
     userId: string;
     content: string;
 };
 export type TodoComment = {
-    id: string;
     todoId: string;
     userId: string;
     content: string;
@@ -44,7 +42,6 @@ export type TodoDTO = {
     cancellationReason: string | undefined;
 };
 export type CreateTodoDTO = {
-    id:string;
     creatorId:string;
     title: string;    
 };

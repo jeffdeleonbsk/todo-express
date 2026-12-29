@@ -3,23 +3,30 @@
     <h1 class="text-xl font-semibold text-slate-900">Sign up</h1>
     <p class="mt-1 text-sm text-slate-500">Create a new account</p>
 
-    <% if (error) { %>
+    <% if (locals.error) { %>
       <%- include("../partials/alert", {message: error}) %>
     <% } %>
+    <% 
+      const userName = locals.fields?.userName || "";
+      const password = "";
+      const confirmPassword = "";
+    %>
     <form action="/register" method="POST" class="mt-6 space-y-4">
       <div>
-        <label for="email" class="block text-sm font-medium text-slate-700">
-          Email
+        <label for="userName" class="block text-sm font-medium text-slate-700">
+          Username
         </label>
         <input
-          id="email"
-          name="email"
-          type="email"
-          autocomplete="email"
+          id="userName"
+          name="userName"
+          type="text"
+          autocomplete="username"
+          value="<%= userName %>"
           required
-          placeholder="you@example.com"
+          placeholder="Enter your username"
           class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
         />
+        <%- include("../partials/field-error", {errorList: locals.errors, fieldName: "userName"}) %>
       </div>
 
       <div>
@@ -30,11 +37,14 @@
           id="password"
           name="password"
           type="password"
+          value="<%= password %>"
           autocomplete="current-password"
           required
           class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
         />
       </div>
+      <%- include("../partials/field-error", {errorList: locals.errors, fieldName: "password"}) %>
+        
       <div>
         <label for="confirm-password" class="block text-sm font-medium text-slate-700">
           Confirm Password
@@ -43,10 +53,13 @@
           id="confirm-password"
           name="confirmPassword"
           type="password"
+          value="<%= confirmPassword %>"
           autocomplete="current-password"
           required
           class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
         />
+        <%- include("../partials/field-error", {errorList: locals.errors, fieldName: "confirmPassword"}) %>
+        
       </div>
 
       <button

@@ -9,6 +9,7 @@ export type validationResult = {
     isValid: boolean;
     errors: unknown | undefined;
 };
+
 export type validateFn<T> = (input: T) => validationResult;
 const findError = <T, U>(fn: validateFn<T>, input: T): Result<U> | null => {
     const parsed = fn(input);

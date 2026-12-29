@@ -1,19 +1,23 @@
 import {Request, Response, Router} from "express"
 import { auth, AuthUserDTO, CreateAuthUserDTO, LoginDTO } from "../../modules/shared/auth";
-import { handleRequest } from "../../modules/shared/utils/requestHandler";
+import { handleRequest } from "../../modules/shared/utils/request-handler";
+import { validateLogin, validateRegister } from "../../express-modules/validators/auth-validators";
 
 const AuthController  = {
     loginForm: async (req: Request, res: Response) : Promise<void>=> {
-        const error = req.query.err?decodeURIComponent(req.query.err as string):null
         res.render("auth/login", {
             layout: "layouts/auth",
-            title: "Login",
-            error:error
+            title: "Login"
         });
     },
     login: async (req: Request, res: Response) : Promise<void>=> {
-        const {email, password} = req.body;
-        const ret = await handleRequest<LoginDTO, string|undefined>(auth()!.login, {userName:email, password});
+        const {email:userName, password} = req.body;
+        const ret = await handleRequest<LoginDTO, string|undefined>(
+            auth()!.login, 
+            {userName, password},
+            validateLogin
+        );
+
         if (ret.isSuccess){
             const url = req.session.redirectTo?
                 decodeURIComponent(req.session.redirectTo):"/todos";
@@ -32,24 +36,26 @@ const AuthController  = {
             res.render("auth/login", {
                 layout: "layouts/auth",
                 title: "Login",
-                error:ret.message
+                fields: {userName, password},
+                error: ret.message,
+                errors: ret.validationErrors
             });
         }
 
     }, 
     registerForm: async (req: Request, res: Response) : Promise<void>=> {
-        const error = req.query.err?decodeURIComponent(req.query.err as string):null
         res.render("auth/register", {
             layout: "layouts/auth",
-            title: "Register",
-            error
+            title: "Register"
         });
-
     }, 
     register: async (req: Request, res: Response) : Promise<void>=> {
-        const {email, password, confirmPassword} = req.body;
+        const {email:userName, password, confirmPassword} = req.body;
         const ret = await handleRequest<CreateAuthUserDTO, AuthUserDTO|undefined>(
-            auth()!.register, {userName:email, password, confirmPassword});
+            auth()!.register, 
+            {userName, password, confirmPassword},
+            validateRegister
+        );
         if (ret.isSuccess){ 
             res.redirect("/login");
             return;
@@ -57,7 +63,9 @@ const AuthController  = {
             res.render("auth/register", {
                 layout: "layouts/auth",
                 title: "Register",
-                error: ret.message
+                fields: {userName, password, confirmPassword},
+                error: ret.message,
+                errors: ret.validationErrors
             });
         }        
     } 
