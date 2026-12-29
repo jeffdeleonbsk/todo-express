@@ -1,0 +1,9 @@
+<div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600" aria-hidden="true">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M8 5h12M8 12h12M8 19h12M4 5h.01M4 12h.01M4 19h.01" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </div>
+    <h3 class="mt-4 text-base font-semibold text-slate-900"><%= search ? "No matching todos" : "Nothing on your list yet" %></h3>
+    <p class="mt-1 text-sm text-slate-500"><%= search ? "Try a different title search." : "Create your first todo above to get started." %></p>
+</div>

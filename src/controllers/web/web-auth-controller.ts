@@ -11,7 +11,7 @@ const AuthController  = {
         });
     },
     login: async (req: Request, res: Response) : Promise<void>=> {
-        const {email:userName, password} = req.body;
+        const {userName, password} = req.body;
         const ret = await handleRequest<LoginDTO, string|undefined>(
             auth()!.login, 
             {userName, password},
@@ -50,7 +50,7 @@ const AuthController  = {
         });
     }, 
     register: async (req: Request, res: Response) : Promise<void>=> {
-        const {email:userName, password, confirmPassword} = req.body;
+        const {userName, password, confirmPassword} = req.body;
         const ret = await handleRequest<CreateAuthUserDTO, AuthUserDTO|undefined>(
             auth()!.register, 
             {userName, password, confirmPassword},

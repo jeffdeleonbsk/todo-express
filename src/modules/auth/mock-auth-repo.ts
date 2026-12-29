@@ -6,9 +6,7 @@ import {
 import { AuthRepository } from "./auth-repository";
 import { generateUUID } from "../shared/uuid-service";
 
-let userList : AuthUser[] = [
-    {id:"123", userName:"jeffdeleonbsk@gmail.com", password:"abc123", isActive:true, createdAt: new Date(), updatedAt: new Date()}
-];
+let userList : AuthUser[] = [];
 
 
 export const resetMockAuthRepo = ():void => {

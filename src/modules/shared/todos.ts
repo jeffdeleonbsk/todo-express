@@ -66,3 +66,40 @@ export const setTodoService = (service: TodoService): void => {
     todoServiceInstance = service;
 };
 export const todoService = (): TodoService => todoServiceInstance;
+export const statusInArray = (status: TodoStatus, allowedStatuses: TodoStatus[]): boolean => {
+    return allowedStatuses.includes(status);
+}
+
+export const validStatusforAction = (action: "update" | "addComment" |"start" | "hold" | "complete" | "cancel"): TodoStatus[] => {
+    switch (action) {
+        case "start":
+            return ["Not Started", "On Hold"];
+        case "hold":
+            return ["Started"];
+        case "complete":
+            return ["Started"];
+        case "cancel":
+            return ["Not Started", "On Hold", "Started"];
+        case "update":
+            return ["Not Started"];
+        case "addComment":
+            return ["Not Started", "On Hold", "Started"];
+    }
+};
+
+export const canDoAction = (todo: TodoDTO, action: "update" | "addComment" |"start" | "hold" | "complete" | "cancel"): boolean => {
+    switch (action) {
+        case "start":
+            return statusInArray(todo.status, validStatusforAction("start"));  
+        case "hold":
+            return statusInArray(todo.status, validStatusforAction("hold"));
+        case "complete":
+            return statusInArray(todo.status, validStatusforAction("complete"));
+        case "cancel":
+            return statusInArray(todo.status, validStatusforAction("cancel"));
+        case "update":
+            return statusInArray(todo.status, validStatusforAction("update"));
+        case "addComment":
+            return statusInArray(todo.status, validStatusforAction("addComment"));
+    }
+}
