@@ -1,6 +1,6 @@
 import { setAuthRepoInstance } from "../modules/auth/auth-repository";
 import { actualAuthService } from "../modules/auth/auth-service";
-import { mockAuthRepo } from "../modules/auth/mock-auth-repo";
+import { prismaAuthRepo } from "../prisma/repositories/auth-repository";
 import { setAuthService } from "../modules/shared/auth"
 import { generateUUIDv7 } from "../express-modules/uuid-generator";
 import { setGenerateUUIDFunction } from "../modules/shared/uuid-service";
@@ -9,7 +9,7 @@ import { bcryptHashFunction, bcryptCompareFunction } from "../express-modules/ha
 
 
 export const buildAuth = () => {
-    setAuthRepoInstance(mockAuthRepo);
+    setAuthRepoInstance(prismaAuthRepo);
     setAuthService(actualAuthService);
     setGenerateUUIDFunction(generateUUIDv7);
     

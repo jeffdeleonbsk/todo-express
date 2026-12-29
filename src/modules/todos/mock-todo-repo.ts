@@ -87,13 +87,12 @@ export const mockTodoRepo: TodoRepository = {
         commentList.push(newComment);
         return { ...todo };
     },
-    getCommentsOfTodos: async (userId: string): Promise<TodoWithCommentsDTO[]> => {
-        
+    getCommentsOfTodos: async (userId: string): Promise<TodoWithCommentsDTO[]> => {        
         const todos = todoList.filter(todo => todo.creatorId === userId);
         const todoIds = todos.map(todo => todo.id);
         const comments = commentList.filter(comment => todoIds.includes(comment.todoId));
         return todos.map(todo => ({
-            todo,
+            ...todo,
             comments: comments.filter(comment => comment.todoId === todo.id)
         }));
     }

@@ -43,8 +43,7 @@ export type TodoDTO = {
     cancellationReason: string | undefined;
 };
 
-export type TodoWithCommentsDTO =  {
-    todo: TodoDTO;
+export type TodoWithCommentsDTO = TodoDTO & {
     comments: TodoComment[];
 };
 export type CreateTodoDTO = {
