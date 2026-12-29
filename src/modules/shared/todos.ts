@@ -11,6 +11,7 @@ export interface ITodoService {
     putTodoOnHold(userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined>;
     completeTodo(userId: string,todoId: string, comment: string): Promise<TodoDTO | undefined>;
     cancelTodo(userId: string, todoId: string, comment: string): Promise<TodoDTO | undefined>;
+    getCommentsOfTodos(userId: string): Promise<TodoWithCommentsDTO[]>;
 }
 
 export type TodoStatus = "Not Started" | "Started" | "On Hold" | "Completed" | "Cancelled";
@@ -40,6 +41,11 @@ export type TodoDTO = {
     completedAt: Date | undefined;
     cancelledAt: Date | undefined;
     cancellationReason: string | undefined;
+};
+
+export type TodoWithCommentsDTO =  {
+    todo: TodoDTO;
+    comments: TodoComment[];
 };
 export type CreateTodoDTO = {
     creatorId:string;

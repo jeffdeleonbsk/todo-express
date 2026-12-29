@@ -5,7 +5,6 @@ import {
 } from "../shared/auth";
 import { AuthRepository } from "./auth-repository";
 import { generateUUID } from "../shared/uuid-service";
-
 let userList : AuthUser[] = [];
 
 
