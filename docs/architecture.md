@@ -31,14 +31,6 @@ src/
 - **App builders** are the composition root. They select production repositories, configure service instances, and connect cross-module dependencies. `buildApp()` calls the builders in startup order.
 - **Tests** inject mock repositories and lightweight dependency stubs instead of starting Express or connecting to SQLite.
 
-The normal dependency direction is:
-
-```text
-Express controller -> shared service contract -> feature service -> repository contract
-                                                               ^            ^
-                                                    app builder     Prisma/mock adapter
-```
-
 Keep cross-module collaboration behind a narrow interface. For example, the todo module uses a `UserLookup` contract instead of depending directly on the authentication repository or Prisma user model.
 
 ## Dependency Cruiser: monitoring and enforcing boundaries
