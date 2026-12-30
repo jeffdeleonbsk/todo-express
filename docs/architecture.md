@@ -41,6 +41,26 @@ Express controller -> shared service contract -> feature service -> repository c
 
 Keep cross-module collaboration behind a narrow interface. For example, the todo module uses a `UserLookup` contract instead of depending directly on the authentication repository or Prisma user model.
 
+## Dependency Cruiser: monitoring and enforcing boundaries
+
+The project uses [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) to inspect the import graph under `src/` and check it against the architecture rules in [`.dependency-cruiser.cjs`](../.dependency-cruiser.cjs). This makes dependency direction visible and catches accidental coupling as the codebase grows.
+
+The current rules encode the intended boundaries:
+
+- A feature module may import its own files and shared contracts, but not another feature module's implementation.
+- Controllers and Express-specific code use shared module APIs rather than reaching into feature internals.
+- App builders are allowed to compose modules and wire their dependencies.
+- Prisma repositories may depend on their module repository contracts and shared types; generated Prisma client code is excluded from the architecture scan.
+- Circular dependencies are errors. Orphan files are warnings, useful for identifying files that may not be connected to the application or its tests.
+
+Run the check from the repository root:
+
+```sh
+npm run arch:check
+```
+
+The command exits unsuccessfully when an error-level rule is violated, so it can also be used in CI. When adding a module, follow the existing boundaries instead of adding cross-module imports. If the new module adds a legitimate architectural edge—such as a Prisma adapter importing its repository contract—update `.dependency-cruiser.cjs` narrowly to permit that edge, then run `npm run arch:check` to verify it. Avoid broad allow rules: they can hide the coupling this check is meant to prevent.
+
 ## Existing module example: todos
 
 The todo service contract and DTOs live in [`src/modules/shared/todos.ts`](../src/modules/shared/todos.ts). The todo module defines its persistence port in [`src/modules/todos/todo-repository.ts`](../src/modules/todos/todo-repository.ts), and its business rules in [`src/modules/todos/todo-service.ts`](../src/modules/todos/todo-service.ts).
