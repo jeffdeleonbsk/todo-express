@@ -1,6 +1,6 @@
 # Code and module architecture
 
-This application uses small feature modules with explicit interfaces and dependency injection. The goal is to keep business rules independent from Express, Prisma, and other feature implementations so each module can be tested on its own.
+This application uses small feature modules with explicit interfaces and dependency inversion. The goal is to keep business rules independent from Express, Prisma, and other feature implementations so each module can be tested on its own.
 
 ## Application structure
 
