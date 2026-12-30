@@ -16,6 +16,7 @@ const PORT = appConfig.port;
 
 console.log("PORT", PORT);
 buildApp();
+app.set("trust proxy", 1);
 app.use(BodyParser.urlencoded({ extended: false }));
 
 app.set("view engine", "ejs");
