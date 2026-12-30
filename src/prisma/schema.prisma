@@ -16,6 +16,7 @@ model User {
   updatedAt DateTime      @updatedAt
   todos     Todo[]
   comments  TodoComment[]
+  roles     UserRole[]
 }
 
 model Todo {
@@ -47,4 +48,50 @@ model TodoComment {
 
   @@index([todoId, createdAt])
   @@index([userId, createdAt])
+}
+
+model Role {
+  code        String       @id
+  isActive    Boolean      @default(true)
+  permissions Permission[]
+  users       UserRole[]
+}
+
+model FeatureModule {
+  code    String         @id
+  isActive Boolean       @default(true)
+  actions ActionModule[]
+
+  @@map("Module")
+}
+
+model ActionModule {
+  module      String
+  action      String
+  isActive    Boolean      @default(true)
+  feature     FeatureModule @relation(fields: [module], references: [code], onDelete: Cascade)
+  permissions Permission[]
+
+  @@id([module, action])
+}
+
+model Permission {
+  module      String
+  action      String
+  role        String
+  isAllowed   Boolean
+  actionModule ActionModule @relation(fields: [module, action], references: [module, action], onDelete: Cascade)
+  assignedRole Role         @relation(fields: [role], references: [code], onDelete: Cascade)
+
+  @@id([module, action, role])
+}
+
+model UserRole {
+  userId String
+  role   String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedRole Role @relation(fields: [role], references: [code], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@index([role])
 }

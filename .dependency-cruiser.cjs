@@ -17,7 +17,7 @@
       {
         from: { path: '^src/prisma/' },
         to: {
-          path: '^src/modules/(shared(/|$)|auth/auth-repository\\.ts$|todos/todo-repository\\.ts$)',
+          path: '^src/modules/(shared(/|$)|auth/auth-repository\\.ts$|todos/todo-repository\\.ts$|permissions/permissions-repository\\.ts$)',
         },
       },
       {
