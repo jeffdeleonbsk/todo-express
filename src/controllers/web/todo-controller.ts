@@ -10,12 +10,14 @@ const runTodoAction = async (
     res: Response,
     action: (userId: string) => Promise<unknown>
 ): Promise<void> => {
+    
+    const encoded = encodeURIComponent(req.params.id as string);
     const result = await handleRequest<string, unknown>(action, req.session.userId!);
     if (!result.isSuccess) {
-        res.redirect(`/todos?error=${encodeURIComponent(result.message)}`);
+        res.redirect(`/todos?error=${encodeURIComponent(result.message)}&todoid=${encoded}`);
         return;
     }
-    res.redirect("/todos");
+    res.redirect(`/todos?todoid=${encoded}#todoarticle-${encoded}`);
 };
 
 const getComment = (req: Request): string =>
@@ -32,11 +34,16 @@ const Controller = {
         
         const todosWithComments = await service.getCommentsOfTodos(userId);
         const error = typeof req.query.error === "string" ? req.query.error : undefined;
+        const todoId = typeof req.query.todoid === "string" ? req.query.todoid : undefined;
+        const decodedTodoId = todoId ? decodeURIComponent(todoId) : undefined;
+        console.log("DECODED TODO ID", decodedTodoId);
+        console.log("todoid", todoId);
         res.render("todos/index", {
             layout: "layouts/auth",
             todos: todosWithComments,
             search,
             error,
+            todoId: decodedTodoId,
             canDoAction
         });
     },
@@ -59,7 +66,8 @@ const Controller = {
                     validateAddTodo
                 );
         if (ret.isSuccess) {
-            res.redirect("/todos");
+            const encodedTodoId = encodeURIComponent(ret.result!.id);
+            res.redirect(`/todos?todoid=${encodedTodoId}#todoarticle-${encodedTodoId}`);
             return;
         }
         const todosWithComments = await todoService()!.getCommentsOfTodos(userId);
