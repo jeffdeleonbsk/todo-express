@@ -1,4 +1,4 @@
-import {Request, Response, Router} from "express"
+import { NextFunction, Request, Response, Router } from "express";
 import { auth, AuthUserDTO, CreateAuthUserDTO, LoginDTO } from "../../modules/shared/auth";
 import { handleRequest } from "../../modules/shared/utils/request-handler";
 import { validateLogin, validateRegister } from "../../express-modules/validators/auth-validators";
@@ -67,8 +67,18 @@ const AuthController  = {
                 error: ret.message,
                 errors: ret.validationErrors
             });
-        }        
-    } 
+        }
+    },
+    logout: (req: Request, res: Response, next: NextFunction): void => {
+        req.session.destroy((error) => {
+            if (error) {
+                next(error);
+                return;
+            }
+            res.clearCookie("connect.sid");
+            res.redirect("/");
+        });
+    }
 }
 
 export const routes = (router:Router):void => {
@@ -77,4 +87,5 @@ export const routes = (router:Router):void => {
 
     router.post("/login", AuthController.login);
     router.post("/register", AuthController.register);
+    router.post("/logout", AuthController.logout);
 }

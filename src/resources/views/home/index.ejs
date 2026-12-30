@@ -1,0 +1,188 @@
+<main class="mx-auto max-w-6xl">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-5">
+    <a href="/" class="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-950" aria-label="Todos home">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="m5 12 4 4L19 6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Todos
+    </a>
+    <nav class="flex items-center gap-3" aria-label="Main navigation">
+      <% if (isAuthenticated) { %>
+        <a href="/todos" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+          Open my todos
+        </a>
+      <% } else { %>
+        <a href="/login" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          Sign in
+        </a>
+        <a href="/register" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+          Get started
+        </a>
+      <% } %>
+    </nav>
+  </header>
+
+  <section class="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-indigo-700">
+        Make room for what matters
+      </p>
+      <h1 class="mt-6 max-w-xl text-4xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+        A calmer way to move your work forward.
+      </h1>
+      <p class="mt-6 max-w-lg text-lg leading-8 text-slate-600">
+        Capture the next thing, focus on one step at a time, and see your progress add up. Keep your personal todo list clear and easy to manage.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <% if (isAuthenticated) { %>
+          <a href="/todos" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            Go to my todos
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M5 12h14m-7-7 7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        <% } else { %>
+          <a href="/register" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            Create your free account
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M5 12h14m-7-7 7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <span class="text-sm text-slate-500">Already have an account? <a href="/login" class="font-medium text-slate-700 underline underline-offset-4 hover:text-indigo-700">Sign in</a></span>
+        <% } %>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+        <li class="flex items-center gap-2">
+          <span class="text-emerald-600" aria-hidden="true">✓</span> Keep your list focused
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="text-emerald-600" aria-hidden="true">✓</span> Track progress as you go
+        </li>
+      </ul>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-indigo-100 via-sky-50 to-emerald-50 blur-2xl" aria-hidden="true"></div>
+      <div class="relative rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-xl shadow-slate-900/5 sm:p-7">
+        <div class="flex items-start justify-between gap-4 pb-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">A little more clarity</p>
+            <h2 class="mt-1 text-xl font-bold text-slate-950">Today’s focus</h2>
+          </div>
+          <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">1 of 3 done</span>
+        </div>
+        <div class="space-y-3" aria-label="Example todo list">
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500">
+                <span class="flex min-w-0 flex-wrap items-center gap-2">
+                  <span role="img" aria-label="Completed" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                      <path d="m5 12 4 4L19 6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="break-words text-sm font-semibold text-slate-950">Review project notes</span>
+                  <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Completed</span>
+                </span>
+                <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+            </details>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <details class="group" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500">
+                <span class="flex min-w-0 flex-wrap items-center gap-2">
+                  <span class="break-words text-sm font-semibold text-slate-950">Plan the next milestone</span>
+                  <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">Started</span>
+                </span>
+                <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="border-t border-slate-100 px-4 pb-4 pt-2">
+                <p class="text-xs text-slate-600">Created today · Started today</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">Put on hold</span>
+                  <span class="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white">Complete</span>
+                  <span class="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700">Cancel</span>
+                </div>
+                <details class="mt-3 border-t border-slate-100 pt-3">
+                  <summary class="cursor-pointer text-sm font-medium text-slate-700">Activity and comments (1)</summary>
+                  <div class="mt-2 rounded-lg bg-slate-50 px-3 py-2">
+                    <p class="text-sm text-slate-800">Outlined the first two steps.</p>
+                    <p class="mt-1 text-xs text-slate-500">Status changed to Started · Today</p>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500">
+                <span class="flex min-w-0 flex-wrap items-center gap-2">
+                  <span class="break-words text-sm font-semibold text-slate-950">Take a proper break</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">Not Started</span>
+                </span>
+                <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+            </details>
+          </article>
+        </div>
+        <p class="mt-4 text-center text-xs text-slate-400">Example list shown for illustration</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 py-12 sm:py-16" aria-labelledby="features-title">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold text-indigo-600">Simple by design</p>
+      <h2 id="features-title" class="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+        Enough structure to stay on track.
+      </h2>
+      <p class="mt-3 text-slate-600">Your list stays yours. Organize work with lightweight status updates and a useful activity trail.</p>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      <article class="rounded-xl border border-slate-200 bg-white p-5">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-width="2" stroke-linecap="round" /></svg>
+        </span>
+        <h3 class="mt-4 font-semibold text-slate-950">A clear list</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Add tasks, find them quickly, and keep the next action visible.</p>
+      </article>
+      <article class="rounded-xl border border-slate-200 bg-white p-5">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m5 12 4 4L19 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+        <h3 class="mt-4 font-semibold text-slate-950">Progress that shows</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Move todos from not started to in progress, on hold, or completed.</p>
+      </article>
+      <article class="rounded-xl border border-slate-200 bg-white p-5">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 10h8m-8 4h5m-8 6 3.5-3H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+        <h3 class="mt-4 font-semibold text-slate-950">Useful context</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Leave comments and see a timeline of updates alongside each todo.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="flex flex-col justify-between gap-3 border-t border-slate-200 py-6 text-sm text-slate-500 sm:flex-row sm:items-center">
+    <p>One step at a time.</p>
+    <nav class="flex gap-4" aria-label="Footer navigation">
+      <% if (isAuthenticated) { %>
+        <a href="/todos" class="font-medium text-slate-700 hover:text-indigo-700">My todos</a>
+      <% } else { %>
+        <a href="/login" class="font-medium text-slate-700 hover:text-indigo-700">Sign in</a>
+        <a href="/register" class="font-medium text-slate-700 hover:text-indigo-700">Create account</a>
+      <% } %>
+    </nav>
+  </footer>
+</main>

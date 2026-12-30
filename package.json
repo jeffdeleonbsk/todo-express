@@ -9,8 +9,7 @@
     "dev": "concurrently -k \"npm:dev:css\" \"npm:dev:server\"",
     "dev:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css  --watch",
     "dev:server": "npm run db:generate && tsx watch src/app.ts",
-    "build:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css --minify",
-    "build": "npm run db:generate && npm run build:css && tsc && node -e \"require('fs').cpSync('src/resources/views', 'dist/views', { recursive: true })\"",
+    "build": "npm run db:generate && npm run build:css && tsc && node -e \"require('fs').cpSync('src/resources/views', 'dist/resources/views', { recursive: true })\"",
     "db:generate": "prisma generate --config src/prisma/prisma.config.ts",
     "db:migrate": "prisma migrate dev --config src/prisma/prisma.config.ts",
     "db:deploy": "prisma migrate deploy --config src/prisma/prisma.config.ts",
@@ -18,7 +17,9 @@
     "arch:check": "depcruise src --config .dependency-cruiser.cjs --exclude \"^src/prisma/generated/\"",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:cov": "jest --coverage"
+    "test:cov": "jest --coverage",
+    "build:css": "tailwindcss -i ./src/resources/styles/styles.css -o ./public/styles/styles.css --minify"
+    
   },
   "keywords": [],
   "author": "",
@@ -34,8 +35,10 @@
     "express": "^5.3.0",
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.19.0",
+    "kysely": "^0.28.21",
     "mongoose": "^9.13.6",
     "prisma": "^7.10.1",
+    "prisma-extension-kysely": "^4.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -55,6 +58,7 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "jest": "^30.5.2",
+    "prisma-kysely": "^3.2.2",
     "supertest": "^7.3.2",
     "tailwindcss": "^4.3.5",
     "ts-jest": "^29.4.16",
@@ -66,6 +70,8 @@
     "esbuild@0.28.2": true,
     "@parcel/watcher@2.6.0": true,
     "bcrypt@6.0.0": true,
-    "better-sqlite3": true
+    "better-sqlite3": true,
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
   }
 }
