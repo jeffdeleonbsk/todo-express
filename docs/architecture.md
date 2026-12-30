@@ -1,6 +1,6 @@
 # Code and module architecture
 
-This application uses small feature modules with explicit interfaces and dependency injection. The goal is to keep business rules independent from Express, Prisma, and other feature implementations so each module can be tested on its own.
+This application uses small feature modules with explicit interfaces and dependency inversion. The goal is to keep business rules independent from Express, Prisma, and other feature implementations so each module can be tested on its own.
 
 ## Application structure
 
@@ -31,15 +31,27 @@ src/
 - **App builders** are the composition root. They select production repositories, configure service instances, and connect cross-module dependencies. `buildApp()` calls the builders in startup order.
 - **Tests** inject mock repositories and lightweight dependency stubs instead of starting Express or connecting to SQLite.
 
-The normal dependency direction is:
+Keep cross-module collaboration behind a narrow interface. For example, the todo module uses a `UserLookup` contract instead of depending directly on the authentication repository or Prisma user model.
 
-```text
-Express controller -> shared service contract -> feature service -> repository contract
-                                                               ^            ^
-                                                    app builder     Prisma/mock adapter
+## Dependency Cruiser: monitoring and enforcing boundaries
+
+The project uses [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) to inspect the import graph under `src/` and check it against the architecture rules in [`.dependency-cruiser.cjs`](../.dependency-cruiser.cjs). This makes dependency direction visible and catches accidental coupling as the codebase grows.
+
+The current rules encode the intended boundaries:
+
+- A feature module may import its own files and shared contracts, but not another feature module's implementation.
+- Controllers and Express-specific code use shared module APIs rather than reaching into feature internals.
+- App builders are allowed to compose modules and wire their dependencies.
+- Prisma repositories may depend on their module repository contracts and shared types; generated Prisma client code is excluded from the architecture scan.
+- Circular dependencies are errors. Orphan files are warnings, useful for identifying files that may not be connected to the application or its tests.
+
+Run the check from the repository root:
+
+```sh
+npm run arch:check
 ```
 
-Keep cross-module collaboration behind a narrow interface. For example, the todo module uses a `UserLookup` contract instead of depending directly on the authentication repository or Prisma user model.
+The command exits unsuccessfully when an error-level rule is violated, so it can also be used in CI. When adding a module, follow the existing boundaries instead of adding cross-module imports. If the new module adds a legitimate architectural edge—such as a Prisma adapter importing its repository contract—update `.dependency-cruiser.cjs` narrowly to permit that edge, then run `npm run arch:check` to verify it. Avoid broad allow rules: they can hide the coupling this check is meant to prevent.
 
 ## Existing module example: todos
 
