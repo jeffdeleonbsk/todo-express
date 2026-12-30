@@ -6,7 +6,7 @@ src/prisma/generated/
 !.env.example
 *.db
 *.db-journal
-
+*.sqlite
 *.sqlite3
 public/styles/styles.css
 .DS_Store
