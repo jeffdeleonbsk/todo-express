@@ -2,6 +2,11 @@ generator client {
   provider = "prisma-client"
   output   = "./generated"
 }
+generator kysely {
+  provider = "prisma-kysely"
+  output   = "./kysely-generated/kysely"
+  fileName = "types.ts"
+}
 
 datasource db {
   provider = "sqlite"
